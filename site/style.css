@@ -74,6 +74,13 @@ article {
   }
 }
 
+footer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-accent-dark);
+}
+
 /* CLASSES */
 .icon {
   width: 1em;
