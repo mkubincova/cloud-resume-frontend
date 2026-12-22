@@ -1,0 +1,284 @@
+:root {
+  --color-text: #151515;
+  --color-background: #faf7ed;
+  --color-surface: #0101010e;
+  --color-accent: #abbad6;
+  --color-accent-dark: #152b51;
+}
+
+/* HTML ELEMENTS */
+body {
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  letter-spacing: 0.05rem;
+  line-height: 1.5;
+  max-width: 1280px;
+}
+
+main {
+  padding: 1.5rem 0;
+  > * {
+    margin-top: 2rem;
+  }
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 0.2em;
+}
+
+h2,
+h3,
+h4,
+ul,
+dl,
+dd,
+dt {
+  margin: 0;
+}
+
+h3 {
+  font-size: 1.3rem;
+}
+
+a {
+  color: var(--color-accent-dark);
+  text-underline-offset: 0.2em;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: none;
+  }
+}
+
+dt {
+  float: left;
+  clear: left;
+  margin-right: 0.2em;
+  font-weight: bold;
+}
+dd:not(:last-child) {
+  margin-bottom: 1em;
+}
+
+article {
+  & li {
+    font-size: 0.8rem;
+  }
+  + article {
+    padding: 1rem 0;
+    border-top: 3px solid var(--color-accent-dark);
+  }
+}
+
+/* CLASSES */
+.icon {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  fill: currentColor;
+  vertical-align: middle;
+}
+
+.tag {
+  font-size: 0.8rem;
+  display: inline-block;
+  background-color: var(--color-surface);
+  padding: 0.2em 0.5em;
+  border-radius: 0.5em;
+  line-height: 1.2em;
+}
+
+.text-large {
+  font-size: 1.1rem;
+}
+
+.entry-org {
+  display: block;
+  color: var(--color-accent-dark);
+
+  + .tag {
+    margin: 0.2em 0 0.5em 0.2em;
+  }
+}
+
+.card {
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border-radius: 1.5rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+.card-head {
+  padding: 0.5rem 1.2rem;
+  color: var(--color-accent-dark);
+  background-color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+
+  > .icon {
+    width: 1.3em;
+    height: 1.3em;
+  }
+}
+.card-body {
+  padding: 0.7rem 1.2rem;
+
+  > :first-child {
+    margin-top: 0;
+  }
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+.icon-button {
+  font-size: 1.5em;
+  padding: 0 0.2em;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 0.7;
+  }
+
+  + .icon-button {
+    padding-left: 0;
+  }
+}
+
+.project {
+  margin: 1rem 0;
+}
+.project-name {
+  margin-bottom: 0;
+}
+.project-description {
+  margin: 0;
+}
+
+.contact {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  row-gap: 0.4em;
+  flex-wrap: wrap;
+  font-style: normal;
+
+  > li {
+    /* ignore whitespace */
+    display: flex;
+  }
+
+  > *:not(:last-child):after {
+    content: "·";
+    padding: 0 0.5em;
+  }
+}
+
+/* UTILITY */
+.columns {
+  display: flex;
+  gap: 2rem;
+  flex-direction: column;
+}
+.col-narrow {
+  flex: 1;
+}
+.col-wide {
+  flex: 2;
+}
+
+/* DESKTOP */
+@media (min-width: 980px) {
+  body {
+    padding: 1.5rem 3rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .entry-org {
+    display: inline-block;
+    + .tag {
+      float: right;
+    }
+  }
+
+  .card-head {
+    padding: 0.7rem 2rem;
+  }
+
+  .card-body {
+    padding: 1.5rem 2rem;
+  }
+
+  .columns {
+    flex-direction: row;
+  }
+}
+
+/* PRINT */
+@media print {
+  :root {
+    --color-text: #000;
+    --color-background: #fff;
+    --color-surface: transparent;
+    --color-accent: transparent;
+    --color-accent-dark: #000;
+  }
+
+  body {
+    max-width: none;
+    padding: 0;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  .card {
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .card-head {
+    padding-inline: 0;
+    border-bottom: 1.5px solid #000;
+  }
+
+  .card-body {
+    padding-inline: 0;
+  }
+
+  .tag {
+    border: 1px solid #000;
+  }
+
+  .icon-button {
+    display: none;
+  }
+
+  /* keep headings with the content that follows them */
+  h2,
+  h3,
+  h4,
+  .entry-org {
+    break-after: avoid;
+  }
+
+  .project:first-of-type {
+    break-before: avoid;
+  }
+
+  /* don't split a project or a short entry across pages */
+  .project,
+  article + article,
+  .card-body > dl {
+    break-inside: avoid;
+  }
+}
