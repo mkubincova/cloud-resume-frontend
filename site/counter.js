@@ -1,5 +1,5 @@
-// Placeholder: replace for Azure Function URL (step 9)
-const API_URL = "https://YOUR-FUNCTION-APP.azurewebsites.net/api/visitor-count";
+const API_URL =
+  "https://mkubincova-resume-api-cvcghrg3fyakewdj.germanywestcentral-01.azurewebsites.net/api/visitor-count";
 
 async function updateVisitorCount() {
   const el = document.getElementById("visitor-count");
