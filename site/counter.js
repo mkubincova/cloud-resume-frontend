@@ -1,5 +1,5 @@
 const API_URL =
-  "https://mkubincova-resume-api-cvcghrg3fyakewdj.germanywestcentral-01.azurewebsites.net/api/visitor-count";
+  "https://cloud-resume-api-vieabtdpd7rg4.azurewebsites.net/api/visitor-count";
 
 async function updateVisitorCount() {
   const el = document.getElementById("visitor-count");
